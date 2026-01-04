@@ -9,13 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        'crypto-green': '#00ff88',
-        'crypto-red': '#ff4444',
-        'crypto-yellow': '#ffcc00',
-        'crypto-blue': '#3b82f6',
-        'dark-bg': '#0a0a0f',
-        'dark-card': '#12121a',
-        'dark-border': '#1e1e2e',
+        // Semantic delta colors - only for numeric changes
+        'delta-up': 'var(--color-delta-up)',
+        'delta-down': 'var(--color-delta-down)',
+        // Theme colors
+        'surface-primary': 'var(--color-surface-primary)',
+        'surface-secondary': 'var(--color-surface-secondary)',
+        'surface-elevated': 'var(--color-surface-elevated)',
+        'border-primary': 'var(--color-border-primary)',
+        'border-secondary': 'var(--color-border-secondary)',
+        'text-primary': 'var(--color-text-primary)',
+        'text-secondary': 'var(--color-text-secondary)',
+        'text-muted': 'var(--color-text-muted)',
+        'accent': 'var(--color-accent)',
+      },
+      fontFamily: {
+        mono: ['JetBrains Mono', 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', 'Droid Sans Mono', 'Source Code Pro', 'monospace'],
       },
     },
   },
