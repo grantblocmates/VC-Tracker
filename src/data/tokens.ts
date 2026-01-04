@@ -6,7 +6,9 @@ export const tokens: Token[] = [
     name: 'Solana',
     ticker: 'SOL',
     category: 'Layer 1',
+    chain: 'Solana',
     website: 'https://solana.com',
+    dataUpdatedAt: '2024-01-04T12:00:00Z',
     description: 'High-performance blockchain supporting builders around the world.',
     fundingRounds: [
       {
@@ -63,7 +65,18 @@ export const tokens: Token[] = [
     name: 'Aptos',
     ticker: 'APT',
     category: 'Layer 1',
+    chain: 'Aptos',
     website: 'https://aptoslabs.com',
+    dataUpdatedAt: '2024-01-04T12:00:00Z',
+    sellerRisks: [
+      {
+        label: 'FTX Bankruptcy Estate',
+        severity: 'high',
+        sourceUrl: 'https://www.theblock.co/post/189462/ftx-estate-sells-aptos-tokens',
+        sourceName: 'The Block',
+        description: 'FTX Ventures was early investor. Estate liquidating holdings.'
+      }
+    ],
     description: 'Layer 1 blockchain built by former Meta employees.',
     fundingRounds: [
       {
@@ -110,7 +123,18 @@ export const tokens: Token[] = [
     name: 'Sui',
     ticker: 'SUI',
     category: 'Layer 1',
+    chain: 'Sui',
     website: 'https://sui.io',
+    dataUpdatedAt: '2024-01-04T12:00:00Z',
+    sellerRisks: [
+      {
+        label: 'FTX Bankruptcy Estate',
+        severity: 'high',
+        sourceUrl: 'https://www.coindesk.com/policy/2023/09/13/ftx-wins-approval-to-sell-crypto-holdings/',
+        sourceName: 'CoinDesk',
+        description: 'FTX Ventures held significant position. Estate approved for liquidation.'
+      }
+    ],
     description: 'Layer 1 blockchain from Mysten Labs, built by former Meta employees.',
     fundingRounds: [
       {
@@ -157,7 +181,18 @@ export const tokens: Token[] = [
     name: 'Arbitrum',
     ticker: 'ARB',
     category: 'Layer 2',
+    chain: 'Ethereum',
     website: 'https://arbitrum.io',
+    dataUpdatedAt: '2024-01-04T12:00:00Z',
+    sellerRisks: [
+      {
+        label: 'Alameda Research (Defunct)',
+        severity: 'critical',
+        sourceUrl: 'https://www.theblock.co/post/186543/alameda-research-portfolio-analysis',
+        sourceName: 'The Block',
+        description: 'Alameda Research invested in Series B. Estate assets being liquidated.'
+      }
+    ],
     description: 'Leading Ethereum Layer 2 scaling solution using optimistic rollups.',
     fundingRounds: [
       {
@@ -214,7 +249,9 @@ export const tokens: Token[] = [
     name: 'Optimism',
     ticker: 'OP',
     category: 'Layer 2',
+    chain: 'Ethereum',
     website: 'https://optimism.io',
+    dataUpdatedAt: '2024-01-04T12:00:00Z',
     description: 'Ethereum Layer 2 scaling solution using optimistic rollups.',
     fundingRounds: [
       {
@@ -449,7 +486,18 @@ export const tokens: Token[] = [
     name: 'Starknet',
     ticker: 'STRK',
     category: 'Layer 2',
+    chain: 'Ethereum',
     website: 'https://starknet.io',
+    dataUpdatedAt: '2024-01-04T12:00:00Z',
+    sellerRisks: [
+      {
+        label: 'Three Arrows Capital (Defunct)',
+        severity: 'critical',
+        sourceUrl: 'https://www.theblock.co/post/154873/three-arrows-capital-portfolio',
+        sourceName: 'The Block',
+        description: '3AC invested in Series B and C. Liquidators managing estate.'
+      }
+    ],
     description: 'ZK-rollup Layer 2 solution for Ethereum using STARK proofs.',
     fundingRounds: [
       {

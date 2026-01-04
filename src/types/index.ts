@@ -13,8 +13,18 @@ export interface TokenListing {
   type: 'ICO' | 'TGE' | 'IDO' | 'IEO' | 'Direct Listing' | 'Public Sale';
   date: string;
   priceUSD: number;
+  fdv?: number;
   sourceUrl: string;
   sourceName: string;
+}
+
+export interface MarketCapData {
+  circulatingSupply?: number;
+  totalSupply?: number;
+  maxSupply?: number;
+  marketCap?: number; // price * circulating supply
+  fdv?: number; // price * total/max supply
+  marketCapType: 'circulating' | 'fdv' | 'unknown';
 }
 
 export interface TokenPerformance {
@@ -25,6 +35,17 @@ export interface TokenPerformance {
   atlDate: string;
   priceDate: string;
   sourceUrl: string;
+  marketCap?: MarketCapData;
+}
+
+export interface SellerRisk {
+  label: string;
+  severity: 'low' | 'medium' | 'high' | 'critical';
+  walletAddress?: string;
+  explorerUrl?: string;
+  sourceUrl: string;
+  sourceName: string; // e.g., 'Arkham', 'Nansen', 'Public Report'
+  description?: string;
 }
 
 export interface Token {
@@ -32,6 +53,7 @@ export interface Token {
   name: string;
   ticker: string;
   category: string;
+  chain?: string; // e.g., 'Ethereum', 'Solana', 'Cosmos'
   logo?: string;
   website: string;
   fundingRounds: FundingRound[];
@@ -39,6 +61,8 @@ export interface Token {
   performance: TokenPerformance;
   totalRaised: number;
   description: string;
+  sellerRisks?: SellerRisk[];
+  dataUpdatedAt?: string; // ISO timestamp
 }
 
 export interface Investor {
@@ -74,4 +98,27 @@ export interface TokenMetrics {
   listingToCurrentMultiple: number;
   listingToATHMultiple: number;
   performanceRating: 'Excellent' | 'Good' | 'Average' | 'Poor' | 'Terrible';
+  privateVsPublicLabel: PrivateVsPublicLabel;
+}
+
+export type PrivateVsPublicLabel =
+  | 'up-private-up-public'    // VCs up, retail up
+  | 'up-private-down-public'  // VCs up, retail down (dumped on retail)
+  | 'down-private-up-public'  // Rare: VCs down, retail up
+  | 'down-private-down-public' // Everyone down
+  | 'unknown';
+
+export type SortDirection = 'asc' | 'desc' | null;
+
+export interface SortConfig {
+  key: string;
+  direction: SortDirection;
+}
+
+export interface FilterConfig {
+  search: string;
+  chains: string[];
+  launchWindow: '7d' | '30d' | '90d' | 'all';
+  hasSellerRisk: boolean | null;
+  minVolume?: number;
 }
