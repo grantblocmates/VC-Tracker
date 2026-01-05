@@ -1,5 +1,5 @@
+import Dashboard from '@/components/Dashboard';
 import { tokens } from '@/data/tokens';
-import TokenTable from '@/components/TokenTable';
 import { ExternalLink } from 'lucide-react';
 
 export default function Home() {
@@ -15,7 +15,7 @@ export default function Home() {
             </span>
           </div>
           <div className="p-4">
-            <TokenTable tokens={tokens} />
+            <Dashboard />
           </div>
         </div>
       </section>
@@ -53,7 +53,7 @@ export default function Home() {
               <div>
                 <h4 className="font-semibold mb-2 text-[11px] uppercase tracking-wider">Data Sources</h4>
                 <ul className="space-y-1 text-[var(--color-text-secondary)]">
-                  <li>Price data: CoinGecko</li>
+                  <li>Price data: CoinGecko (live)</li>
                   <li>Funding data: Crunchbase, Messari</li>
                   <li>News: The Block, CoinDesk</li>
                 </ul>
